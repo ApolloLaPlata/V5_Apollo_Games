@@ -181,3 +181,17 @@ O objetivo financeiro e técnico foi alcançado com um acervo proprietário de a
   - Licença Semanal/Mensal (Aluguel para Streamers)
   - Licença Vitalícia
   - Combo Live 24h na Nuvem (V5 Games + VPS V5 Broadcaster)
+
+
+---
+
+## 5. [08/11/2026] DIRETRIZ GERAL DA COLMEIA: ATIVAÇÃO DA FROTA SOBERANA DE GPUs (21 CONTAS COLAB / 110h DIA) & ROTEAMENTO VIA V5 APOLLO API
+- **Absorção no DNA do V5 Games:**
+  - O poder de computação gráfica da Holding (21 GPUs NVIDIA Tesla T4 16GB + TPU v5e = ~110h/dia) está ativo, centralizado e à disposição do V5 Games.
+  - **Rota Padrão de IA/GPU:** Qualquer geração de assets, upscaling ou processamento de modelos deve ser despachada via API Central da Holding: https://api.v5apollo.com.
+- **Aplicações Estratégicas no V5 Games:**
+  1. **Rebuild Visual AAA dos Cartuchos de Live (41 PoCs):** Geração em lote via ComfyUI (Flux-Klein / SDXL Turbo) de spritesheets, avatares, arenas verticais 9:16 e interfaces neon/cyberpunk profissionais sem custos de API por token.
+  2. **Franquia Canônica ROXINGO:** Geração de texturas, cenários e assets de animação para os títulos *Roxingo Runner*, *Roxingo Galaxy Defender* e *Roxingo Idle Tycoon*.
+  3. **Estúdio de Renderização & Trailers do Storefront:** Gravação automatizada de gameplays em 60 FPS com codificação acelerada h264_nvenc rodando nos workers T4 para exibição na vitrine comercial (:3012 e games.v5apollo.com).
+  4. **Ponte Direta com V5 Broadcaster:** O Broadcaster utiliza os nós T4 da frota para compor os cartuchos 9:16 do V5 Games com avatares falantes (LivePortrait / Roop) e enviar a live direto para a Oracle VPS MCR com zero sobrecarga de CPU.
+- **Doutrina Operacional:** Código 100% limpo, assíncrono, offline nos clientes, resiliente a quedas e alinhado incondicionalmente com o Maestro Central e o Comandante Supremo.
