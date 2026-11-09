@@ -1539,6 +1539,16 @@
               <label class="cockpit-label">Identificador do Streamer</label>
               <input type="text" id="cockpit-streamer" class="cockpit-input" value="streamer_v5" oninput="updateCockpit()">
             </div>
+
+            <div class="cockpit-form-group" style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.35); border-radius: var(--radius-sm); padding: 12px; margin-top: 6px;">
+              <label style="display:flex; align-items:center; gap:8px; cursor:pointer; color: #34d399; font-weight:800; font-size:12.5px;">
+                <input type="checkbox" id="cockpit-enable-ws" checked onchange="updateCockpit()">
+                <span>⚡ Ativar WebSocket Live Bridge Remoto (:3014)</span>
+              </label>
+              <div style="font-size: 11px; color: var(--text-muted); margin-top: 5px; line-height: 1.4;">
+                Permite que o OBS Studio receba comandos de chat e super presentes de qualquer servidor externo, nuvem ou scraper com latência inferior a 5ms.
+              </div>
+            </div>
           </div>
 
           <!-- Coluna 2: Saídas & Links Prontos -->
@@ -1573,6 +1583,10 @@
                 <span>💬 Copiar Chamada do Chat</span>
               </button>
             </div>
+
+            <button class="btn-copy-cockpit" style="border-color: #f59e0b; color: #fcd34d; margin-top: 4px;" onclick="triggerLiveRaidStress()">
+              <span>🔥 Simular Raid de Live (Disparar 50 Votos no WebSocket)</span>
+            </button>
 
             <button class="btn-launch-configured" onclick="launchFromCockpitToSimulator()">
               <span>📱 Testar no Simulador Agora</span>
@@ -2074,9 +2088,11 @@
       const goal = document.getElementById('cockpit-goal').value || '100';
       const giftMul = document.getElementById('cockpit-gift-mul').value || '10';
       const streamer = document.getElementById('cockpit-streamer').value || 'streamer_v5';
+      const enableWs = document.getElementById('cockpit-enable-ws') ? document.getElementById('cockpit-enable-ws').checked : true;
+      const wsParam = enableWs ? '&ws=1&wsHost=localhost:3014' : '';
 
       const origin = window.location.origin || 'http://localhost:3012';
-      const obsUrl = `${origin}/catalogo_jogos/${slug}/index.html?streamer=${encodeURIComponent(streamer)}&teamA=${encodeURIComponent(teamA)}&teamB=${encodeURIComponent(teamB)}&cmdA=${encodeURIComponent(cmdA)}&cmdB=${encodeURIComponent(cmdB)}&goal=${goal}&giftMul=${giftMul}`;
+      const obsUrl = `${origin}/catalogo_jogos/${slug}/index.html?streamer=${encodeURIComponent(streamer)}&teamA=${encodeURIComponent(teamA)}&teamB=${encodeURIComponent(teamB)}&cmdA=${encodeURIComponent(cmdA)}&cmdB=${encodeURIComponent(cmdB)}&goal=${goal}&giftMul=${giftMul}${wsParam}`;
       
       const broadcasterPayload = {
         type: "v5_bind_game",
@@ -2118,6 +2134,26 @@
       const text = document.getElementById('cockpit-out-chat').innerText;
       navigator.clipboard.writeText(text).then(() => {
         showToast('💬 Legenda copiada para colocar no chat ou tela!');
+      });
+    }
+
+    function triggerLiveRaidStress() {
+      const streamer = document.getElementById('cockpit-streamer').value || 'streamer_v5';
+      showToast('🔥 Disparando Raid de 50 votos via WebSocket Bridge (:3014)...');
+      fetch('http://localhost:3014/api/v1/stress', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          streamer: streamer,
+          count: 50,
+          delay_ms: 20,
+          teamA_ratio: 0.55,
+          include_gifts: true
+        })
+      }).then(r => r.json()).then(data => {
+        showToast('✅ Raid em andamento! 50 eventos despachados para a sala.');
+      }).catch(err => {
+        showToast('⚠️ Erro ao acionar bridge. Verifique se o servidor :3014 está ativo.');
       });
     }
 

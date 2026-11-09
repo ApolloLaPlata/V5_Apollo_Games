@@ -59,6 +59,9 @@
 
       this.initBroadcastChannel();
       this.initWindowListener();
+      this.ws = null;
+      this.wsReconnectAttempts = 0;
+      this.initWebSocketBridge();
 
       if (this.autoBotEnabled) {
         this.initAutoBot();
@@ -88,7 +91,9 @@
           cmdB: params.get('cmdB') || null,
           goal: params.get('goal') ? parseInt(params.get('goal'), 10) : null,
           giftMul: params.get('giftMul') ? parseFloat(params.get('giftMul')) : 10,
-          theme: params.get('theme') || 'neon'
+          theme: params.get('theme') || 'neon',
+          ws: params.get('ws') === '1' || params.get('ws') === 'true',
+          wsHost: params.get('wsHost') || 'localhost:3014'
         };
       } catch (e) {
         return { streamer: 'streamer_v5', giftMul: 10 };
@@ -97,6 +102,51 @@
 
     getConfig() {
       return this.config;
+    }
+
+    initWebSocketBridge() {
+      const shouldConnect = this.config.ws || window.location.search.includes('ws=1');
+      if (!shouldConnect) return;
+
+      const wsHost = this.config.wsHost || 'localhost:3014';
+      const streamer = this.config.streamer || 'streamer_v5';
+      const protocol = (window.location.protocol === 'https:' || wsHost.includes('.v5apollo.com')) ? 'wss:' : 'ws:';
+      const wsUrl = `${protocol}//${wsHost}/ws/live/${encodeURIComponent(streamer)}`;
+
+      try {
+        console.log(`[V5LiveSDK] Conectando ao WebSocket Live Bridge: ${wsUrl}`);
+        this.ws = new WebSocket(wsUrl);
+
+        this.ws.onopen = () => {
+          console.log('[V5LiveSDK] 🟢 Conectado ao WebSocket Live Bridge!');
+          this.wsReconnectAttempts = 0;
+          window.dispatchEvent(new CustomEvent('v5_bridge_status', { detail: { connected: true, wsUrl } }));
+        };
+
+        this.ws.onmessage = (event) => {
+          try {
+            const data = JSON.parse(event.data);
+            if (data.type === 'BRIDGE_CONNECTED' || data.type === 'PONG') return;
+            window.postMessage(data, '*');
+            this.dispatch(data);
+          } catch (err) {
+            console.warn('[V5LiveSDK] Erro ao processar mensagem do bridge:', err);
+          }
+        };
+
+        this.ws.onclose = () => {
+          this.ws = null;
+          window.dispatchEvent(new CustomEvent('v5_bridge_status', { detail: { connected: false } }));
+          const delay = Math.min(10000, 1500 * Math.pow(1.5, this.wsReconnectAttempts++));
+          setTimeout(() => this.initWebSocketBridge(), delay);
+        };
+
+        this.ws.onerror = (err) => {
+          console.warn('[V5LiveSDK] Erro na conexão do WebSocket Bridge:', err);
+        };
+      } catch (e) {
+        console.warn('[V5LiveSDK] WebSocket indisponível:', e);
+      }
     }
 
     detectEnvironment() {

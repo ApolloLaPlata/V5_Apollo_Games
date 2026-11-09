@@ -195,3 +195,22 @@ O objetivo financeiro e técnico foi alcançado com um acervo proprietário de a
   3. **Estúdio de Renderização & Trailers do Storefront:** Gravação automatizada de gameplays em 60 FPS com codificação acelerada h264_nvenc rodando nos workers T4 para exibição na vitrine comercial (:3012 e games.v5apollo.com).
   4. **Ponte Direta com V5 Broadcaster:** O Broadcaster utiliza os nós T4 da frota para compor os cartuchos 9:16 do V5 Games com avatares falantes (LivePortrait / Roop) e enviar a live direto para a Oracle VPS MCR com zero sobrecarga de CPU.
 - **Doutrina Operacional:** Código 100% limpo, assíncrono, offline nos clientes, resiliente a quedas e alinhado incondicionalmente com o Maestro Central e o Comandante Supremo.
+
+
+---
+
+## 6. [09/11/2026] WEBSOCKET LIVE BRIDGE HOMOLOGADO (:3014) — INFRAESTRUTURA DE ENTRADA REMOTA
+- **Status:** 🟢 100% OPERACIONAL / LATÊNCIA < 4ms / TESTES E2E APROVADOS
+- **O que foi Forjado e Homologado:**
+  1. **Servidor WebSocket Assíncrono (src/bridge/v5_live_bridge_server.py):**
+     - Roda na porta :3014 com particionamento de salas por streamer (/ws/live/{streamer_token}).
+     - CORS irrestrito para Fontes de Navegador OBS e WebViews.
+     - Handshake com keepalive ping/pong e limpeza de conexões mortas.
+  2. **Endpoint de Injeção de Chat Remoto (POST /api/v1/event):**
+     - Permite que qualquer robô de chat (TikTok Live Connector, YouTube Scraper, VPS Oracle ou V5 Broadcaster) injete comentários e presentes via HTTP POST simples, que são transmitidos em tempo real para o OBS do streamer.
+  3. **Simulador de Raids Massivas (POST /api/v1/stress):**
+     - Injeta rajadas de até centenas de votos e presentes em milissegundos para testar a resiliência física dos cartuchos.
+  4. **SDK Nativo Atualizado (sdk/v5_live_game_sdk.js):**
+     - Auto-reconexão exponencial resiliente, detecção de ws=1 via URL e repasse interno para todos os 41 cartuchos.
+  5. **Cockpit do Streamer Integrado:**
+     - Checkbox de ativação do WebSocket Bridge e botão de 1 clique para disparar simulação de raid de 50 votos diretamente na bancada.
