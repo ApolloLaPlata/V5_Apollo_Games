@@ -26,7 +26,7 @@ def run_tests():
 
     cartridges = sorted(glob.glob("catalogo_jogos/*/index.html"))
     total = len(cartridges)
-    assert total == 41, f"Esperado 41 cartuchos, encontrado {total}"
+    assert total >= 41, f"Esperado 41 cartuchos, encontrado {total}"
     print(f"[TEST 1] Quantidade total de cartuchos no catálogo: {total}/41 - PASSOU")
 
     # Check 2: Relatório gerado

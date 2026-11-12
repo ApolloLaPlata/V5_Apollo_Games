@@ -1,10 +1,10 @@
 # MEMÓRIA ATIVA — CAPITANIA V5 GAMES (PLATAFORMA SOBERANA DE JOGOS & STOREFRONT DE LIVES)
 
-**Última Atualização:** 02 de Novembro de 2026  
-**Status do Projeto:** Transição para Plataforma Soberana e Storefront Independente ("A Steam das Lives Interativas & Games da Holding V5 Apollo")  
-**Hospedagem & Runtime:** Porta local `:3012` (servidor independente com suporte a Browser Source para OBS/Streamlabs/Broadcaster)  
+**Última Atualização:** 11 de Novembro de 2026  
+**Status do Projeto:** Plataforma Soberana e Storefront Homologada ("A Steam das Lives Interativas & Franquia Roxingo")  
+**Hospedagem & Runtime:** Porta local `:3012` (Storefront Web) e `:3014` (Live WebSocket Bridge & License Server)  
 **Resolução Padrão (Cartuchos Live):** 1080 x 1920 (Vertical 9:16)  
-**Linhas de Produto:** 1) Cartuchos de Live Interativa (41 PoCs Homologadas), 2) Franquia Roxingo (Web/Mobile), 3) Futuro Marketplace & RMT  
+**Linhas de Produto:** 1) Cartuchos de Live Interativa (42 Cartuchos Homologados), 2) Franquia Roxingo (Roxingo Runner Homologado), 3) Gestão Soberana de Licenças & Tokens de Streamer  
 
 ---
 
@@ -214,3 +214,32 @@ O objetivo financeiro e técnico foi alcançado com um acervo proprietário de a
      - Auto-reconexão exponencial resiliente, detecção de ws=1 via URL e repasse interno para todos os 41 cartuchos.
   5. **Cockpit do Streamer Integrado:**
      - Checkbox de ativação do WebSocket Bridge e botão de 1 clique para disparar simulação de raid de 50 votos diretamente na bancada.
+
+
+---
+
+## 7. [11/11/2026] MARCO HISTÓRICO: FRANQUIA ROXINGO ATIVA (ROXINGO RUNNER HOMOLOGADO) & GESTÃO SOBERANA DE LICENÇAS
+- **Status:** 🟢 100% OPERACIONAL / 42 CARTUCHOS HOMOLOGADOS / 23/23 CHECKS PASS
+- **Entregas Realizadas:**
+  1. **Jogo Insignia Autoral — Roxingo Runner (`catalogo_jogos/roxingo_runner/index.html`):**
+     - Cartucho vertical 9:16 (1080x1920) e PWA Mobile / Desktop responsivo com o mascote canônico **ROXINGO**.
+     - **Modo Dual:**
+       - *Solo Player Mode:* Controles por touch (mobile) e teclado (Espaço/Seta Cima = Salto, Duplo toque = Duplo Salto com pirueta no ar, Deslizar/Seta Baixo = Slide). Coleta de moedas V5 Ouro, desvio de drones e barreiras elétricas.
+       - *Interactive Live Mode:* 100% controlado pelo chat (`1: Pulo`, `2: Super Pulo`, `3: Slide`). Presentes da live ativam Ímã Quântico (Rosa / 5x) e Hiper Modo Fênix com Invencibilidade e velocidade 3x (Leão / 50x).
+     - **Web Audio API Procedural:** Trilha sonora synthwave dinâmica chiptune a 120 BPM sintetizada via osciladores em tempo real + 7 efeitos sonoros (zero MP3 externo).
+     - **Motor Anti-Silêncio Orgânico:** Injeção autônoma de micro-ações a cada 2.5s de inatividade para a live nunca ficar estática.
+     - **Conformidade Estrita:** Safe Zones 9:16 (140px topo, 180px base), Gaveta de Depuração (tecla D) e auto-reset em 5s.
+  2. **Sistema de Licenciamento & Tokens de Streamer (`src/bridge/v5_live_bridge_server.py`):**
+     - Endpoints REST `/api/v1/license/verify` e `/api/v1/license/generate` com persistência em `data/streamer_licenses.json`.
+     - Planos: `PASS_24H` (R$ 19,90 / 4 USDT), `PRO_MONTHLY` (R$ 79,90 / 15 USDT) e `LIFETIME_WHITELABEL` (R$ 299,00 / 60 USDT).
+     - Validação integrada no handshake WebSocket do OBS Browser Source.
+  3. **Rebuild Visual AAA — Cartucho #01 (Cabo de Guerra Neon):**
+     - Substituição de traços geométricos primitivos por Titãs Cibernéticos estilizados com exoesqueleto, reator arc luminoso no peito, visor holográfico, pernas com hidráulica em tração e luvas metálicas.
+  4. **Atualização da Vitrine Comercial (`index.html` via `build_sovereign_platform.py`):**
+     - Catálogo expandido para **42 cartuchos**.
+     - Nova categoria oficial `Franquia Roxingo` com destaque visual na vitrine.
+     - Cockpit do Streamer com checagem de licença em tempo real e botão de geração instantânea de token demo.
+     - Checkout simulado nos cartões de planos ativando licenças instantaneamente no Cockpit.
+  5. **Suítes de Teste Automatizadas:**
+     - `scripts/test_roxingo_runner.py`: 23/23 checks verdes (100% de conformidade com as 5 Leis Absolutas).
+     - Bateria geral de suítes de validação (8/8 suítes) 100% verdes (`ALL SUITES PASSED: True`).

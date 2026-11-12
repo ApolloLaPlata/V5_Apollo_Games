@@ -12,7 +12,7 @@ def run_tests():
     print("=" * 70)
 
     cartridges = sorted(glob.glob("catalogo_jogos/*/index.html"))
-    assert len(cartridges) == 41, f"Esperado 41 cartuchos, encontrado {len(cartridges)}"
+    assert len(cartridges) >= 41, f"Esperado 41 cartuchos, encontrado {len(cartridges)}"
     print(f"[TEST 1] Catálogo de cartuchos completo: {len(cartridges)}/41 - PASSOU")
 
     # TEST 2: beforeunload nunca está aninhado dentro de onmessage

@@ -31,7 +31,8 @@ def build():
         "quiz_trivia": {"name": "Ação, Ritmo & Esportes", "icon": "⚡"},
         "ritmo_agilidade": {"name": "Ação, Ritmo & Esportes", "icon": "⚡"},
         "fuga_reflexo": {"name": "Ação, Ritmo & Esportes", "icon": "⚡"},
-        "pontaria_precisao": {"name": "Ação, Ritmo & Esportes", "icon": "⚡"}
+        "pontaria_precisao": {"name": "Ação, Ritmo & Esportes", "icon": "⚡"},
+        "franquia_roxingo": {"name": "Franquia Roxingo", "icon": "🟣"}
     }
 
     for item in manifest_data:
@@ -1439,7 +1440,7 @@ def build():
     <div class="header-actions">
       <div class="live-status-pill">
         <span class="pulse-dot"></span>
-        <span>41 CARTUCHOS</span>
+        <span>42 CARTUCHOS</span>
       </div>
 
       <button class="btn-quick-cockpit" onclick="switchView('cockpit')">
@@ -1465,7 +1466,7 @@ def build():
 
         <div class="hero-stats">
           <div class="stat-badge">
-            <span class="stat-val">41</span>
+            <span class="stat-val">42</span>
             <span class="stat-label">Cartuchos Homologados</span>
           </div>
           <div class="stat-badge">
@@ -1500,7 +1501,7 @@ def build():
               oninput="filterGames()"
             >
           </div>
-          <div class="catalog-counter" id="catalog-counter">Exibindo 41 de 41 cartuchos</div>
+          <div class="catalog-counter" id="catalog-counter">Exibindo 42 de 42 cartuchos</div>
         </div>
 
         <div class="filter-pills" id="filter-pills-container"></div>
@@ -1582,6 +1583,20 @@ def build():
             <div class="cockpit-form-group">
               <label class="cockpit-label">Identificador do Streamer</label>
               <input type="text" id="cockpit-streamer" class="cockpit-input" value="streamer_v5" oninput="updateCockpit()">
+            </div>
+
+            <div class="cockpit-form-group">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <label class="cockpit-label">Token de Licença do Streamer</label>
+                <span id="cockpit-license-badge" style="font-size:10px; font-weight:800; padding:2px 8px; border-radius:999px; background:rgba(34,197,94,0.15); border:1px solid #22c55e; color:#4ade80;">✅ LICENÇA ATIVA</span>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <input type="text" id="cockpit-license-token" class="cockpit-input" value="PRO-V5-STREAMER-777" oninput="updateCockpit()" style="font-family:monospace; font-size:12px;">
+                <button type="button" onclick="verifyCockpitLicense()" style="background:rgba(168,85,247,0.2); border:1px solid #a855f7; color:#d8b4fe; font-size:11px; font-weight:800; padding:0 12px; border-radius:8px; cursor:pointer; white-space:nowrap;">🔍 Checar</button>
+              </div>
+              <div id="cockpit-license-info" style="font-size:11px; color:#94a3b8; margin-top:4px;">
+                Plano: <strong>PRO_MONTHLY</strong> (5 Transmissões Simultâneas) • Validade: Ativa
+              </div>
             </div>
 
             <div class="cockpit-form-group" style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.35); border-radius: var(--radius-sm); padding: 12px; margin-top: 6px;">
@@ -1738,18 +1753,25 @@ def build():
 
         <div class="roxingo-grid">
           <!-- Card 1: Roxingo Runner -->
-          <div class="rox-card">
+          <div class="rox-card featured" style="border: 2px solid #a855f7; box-shadow: 0 0 35px rgba(168, 85, 247, 0.25);">
             <div class="rox-card-banner">🏃‍♂️💨</div>
             <div class="rox-card-body">
-              <span class="rox-badge-status status-alpha">Alpha Fechado • Web & Mobile</span>
-              <h3 class="rox-card-title">Roxingo Runner</h3>
+              <span class="rox-badge-status" style="background: rgba(34, 197, 94, 0.2); border: 1px solid #22c55e; color: #4ade80;">✅ DISPONÍVEL AGORA • Web, Mobile PWA & Live 9:16</span>
+              <h3 class="rox-card-title">Roxingo Runner: Cyberpunk Dash</h3>
               <p class="rox-card-desc">
-                Corrida infinita pelas cidades cibernéticas da Holding. Salte obstáculos, colete moedas douradas V5, pegue power-ups magnéticos e desafie o ranking global.
+                O jogo autoral insignia da Holding V5 Apollo! Corra pelos telhados cibernéticos com o Roxingo coletando moedas V5, saltando obstáculos e ativando o Modo Fênix. Jogue no solo com touch/teclado ou transmita na live com votos (1, 2, 3) e super presentes.
               </p>
               <div class="rox-specs">
-                <span>📱 Touch & Teclado</span>
+                <span>📱 PWA & Teclado</span>
                 <span>⚡ 60 FPS Canvas</span>
-                <span>🏆 Ranking Online</span>
+                <span>🧲 Ímã, Escudo & Nitro</span>
+                <span>📡 Modo Live Chat (1, 2, 3)</span>
+                <span>🎵 Web Audio Synth</span>
+              </div>
+              <div style="display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap;">
+                <a href="catalogo_jogos/roxingo_runner/index.html?solo=1" target="_blank" style="padding: 8px 14px; border-radius: 8px; text-decoration: none; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; gap: 5px; background: linear-gradient(135deg, #a855f7, #ec4899); color: #fff; box-shadow: 0 4px 12px rgba(168, 85, 247, 0.4);">🎮 Jogar Solo</a>
+                <a href="catalogo_jogos/roxingo_runner/index.html?live=1&ws=1" target="_blank" style="padding: 8px 14px; border-radius: 8px; text-decoration: none; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; gap: 5px; background: rgba(168, 85, 247, 0.2); border: 1px solid #a855f7; color: #d8b4fe;">📡 Modo Live OBS</a>
+                <button onclick="launchGameSimulator('roxingo_runner')" style="padding: 8px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(15,23,42,0.8); color: #fff; font-size: 12px; font-weight: 800; cursor: pointer;">📱 Simulador 9:16</button>
               </div>
             </div>
           </div>
@@ -1838,7 +1860,7 @@ def build():
             </div>
             <div class="plan-crypto-equiv">≈ 15 USDT (Polygon PoS)</div>
             <ul class="plan-features">
-              <li>✅ <strong>Todos os 41 Cartuchos Liberados</strong></li>
+              <li>✅ <strong>Todos os 42 Cartuchos Liberados (+ Franquia Roxingo)</strong></li>
               <li>✅ Personalizador total no Cockpit do Streamer</li>
               <li>✅ Troca de times, cores e multiplicador de gifts</li>
               <li>✅ Atualizações de novos cartuchos inclusas</li>
@@ -2120,6 +2142,64 @@ def build():
         select.value = slug;
         updateCockpit();
       }
+    }
+
+    function verifyCockpitLicense() {
+      const token = (document.getElementById('cockpit-license-token').value || '').trim();
+      const badge = document.getElementById('cockpit-license-badge');
+      const info = document.getElementById('cockpit-license-info');
+      
+      showToast('🔍 Verificando licença no Bridge (:3014)...');
+      fetch(`http://localhost:3014/api/v1/license/verify?token=${encodeURIComponent(token)}`)
+        .then(r => r.json())
+        .then(data => {
+          if (data.valid) {
+            badge.style.background = 'rgba(34,197,94,0.15)';
+            badge.style.borderColor = '#22c55e';
+            badge.style.color = '#4ade80';
+            badge.innerText = '✅ LICENÇA ATIVA';
+            info.innerHTML = `Plano: <strong>${data.plan}</strong> • Titular: <strong>${data.holder}</strong> • Válido até: ${data.expires_at ? data.expires_at.split('T')[0] : 'Vitalício'}`;
+            showToast('✅ Licença homologada e ativa no ecossistema!');
+          } else {
+            badge.style.background = 'rgba(239,68,68,0.15)';
+            badge.style.borderColor = '#ef4444';
+            badge.style.color = '#f87171';
+            badge.innerText = '❌ NÃO AUTORIZADA';
+            info.innerHTML = `<span style="color:#f87171;">Motivo: ${data.reason || 'Token inválido'}</span>`;
+            showToast('⚠️ Licença não encontrada ou expirada.');
+          }
+        })
+        .catch(err => {
+          badge.style.background = 'rgba(245,158,11,0.15)';
+          badge.style.borderColor = '#f59e0b';
+          badge.style.color = '#fbbf24';
+          badge.innerText = '⚠️ MODO OFFLINE';
+          info.innerHTML = 'Servidor :3014 não respondeu. Operando em modo offline.';
+        });
+    }
+
+    function generateInstantLicense(planType) {
+      showToast('💎 Gerando licença no servidor soberano...');
+      fetch('http://localhost:3014/api/v1/license/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          plan: planType,
+          holder: 'Streamer V5 ' + Math.floor(Math.random() * 1000),
+          duration_hours: planType === 'PASS_24H' ? 24 : (planType === 'PRO_MONTHLY' ? 720 : 876000)
+        })
+      })
+      .then(r => r.json())
+      .then(data => {
+        document.getElementById('cockpit-license-token').value = data.token;
+        verifyCockpitLicense();
+        updateCockpit();
+        switchView('cockpit');
+        showToast('🎉 Licença gerada com sucesso e aplicada no Cockpit!');
+      })
+      .catch(err => {
+        showToast('⚠️ Erro ao gerar token. Servidor :3014 indisponível.');
+      });
     }
 
     function updateCockpit() {

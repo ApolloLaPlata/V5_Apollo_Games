@@ -1,0 +1,1973 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Roxingo Runner — Franquia Oficial Holding V5 Apollo</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    body {
+      background: #05020c;
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    /* Container 9:16 Vertical Estrito */
+    .game-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-width: 576px; /* 1080/1920 ratio em telas comuns */
+      aspect-ratio: 9 / 16;
+      background: #090314;
+      overflow: hidden;
+      box-shadow: 0 0 60px rgba(168, 85, 247, 0.25);
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Safe Zones 9:16: Topo 140px, Base 180px */
+    .safe-zone-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 140px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+      z-index: 10;
+      background: linear-gradient(180deg, rgba(9, 3, 20, 0.85) 0%, rgba(9, 3, 20, 0) 100%);
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: auto;
+    }
+
+    .brand-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(168, 85, 247, 0.2);
+      border: 1px solid rgba(168, 85, 247, 0.6);
+      padding: 6px 12px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+
+    .brand-icon {
+      width: 18px;
+      height: 18px;
+      background: #a855f7;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 900;
+      color: #fff;
+      box-shadow: 0 0 8px #a855f7;
+    }
+
+    .brand-title {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #e9d5ff;
+    }
+
+    .mode-badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid #f59e0b;
+      color: #fbbf24;
+      cursor: pointer;
+      pointer-events: auto;
+      transition: all 0.2s ease;
+    }
+
+    .mode-badge:hover {
+      transform: scale(1.05);
+    }
+
+    .metrics-bar {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .metric-chip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(15, 7, 30, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .metric-chip .val {
+      font-size: 15px;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: 0.5px;
+    }
+
+    .metric-chip .gold {
+      color: #fbbf24;
+      text-shadow: 0 0 10px rgba(251, 191, 36, 0.5);
+    }
+
+    .metric-chip .purple {
+      color: #c084fc;
+      text-shadow: 0 0 10px rgba(192, 132, 252, 0.5);
+    }
+
+    /* Safe Zone Base (180px para feeds de TikTok/Shorts) */
+    .safe-zone-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 180px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 10px;
+      pointer-events: none;
+      z-index: 10;
+      background: linear-gradient(0deg, rgba(9, 3, 20, 0.95) 0%, rgba(9, 3, 20, 0) 100%);
+    }
+
+    /* Live Chat Controls Bar */
+    .live-command-hint {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .cmd-pill {
+      background: rgba(30, 16, 53, 0.85);
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #d8b4fe;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      cursor: pointer;
+    }
+
+    .cmd-pill span.num {
+      background: #a855f7;
+      color: #fff;
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 900;
+    }
+
+    .cmd-pill.gift {
+      border-color: #f59e0b;
+      color: #fbbf24;
+    }
+
+    .cmd-pill.gift span.num {
+      background: #f59e0b;
+    }
+
+    /* HUD de Ativação de Poderes */
+    .powerup-dock {
+      position: absolute;
+      top: 145px;
+      right: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 15;
+      pointer-events: none;
+    }
+
+    .power-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(15, 7, 30, 0.85);
+      border: 2px solid #a855f7;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      box-shadow: 0 0 15px rgba(168, 85, 247, 0.4);
+      transform: scale(0.9);
+      opacity: 0.3;
+      transition: all 0.3s ease;
+    }
+
+    .power-icon.active {
+      opacity: 1;
+      transform: scale(1.05);
+      box-shadow: 0 0 25px #ec4899;
+      border-color: #ec4899;
+      animation: pulsePower 1s infinite alternate;
+    }
+
+    @keyframes pulsePower {
+      from { transform: scale(1); filter: brightness(1); }
+      to { transform: scale(1.1); filter: brightness(1.3); }
+    }
+
+    .power-timer {
+      font-size: 9px;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    /* Notificação de Presente / Super Boost */
+    .gift-banner {
+      position: absolute;
+      top: 210px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: linear-gradient(90deg, #ec4899, #f59e0b);
+      padding: 8px 24px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 900;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      box-shadow: 0 0 30px rgba(245, 158, 11, 0.8);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 20;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .gift-banner.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Overlay de Fim de Partida / Vitória / Reset */
+    .modal-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(5, 2, 12, 0.88);
+      backdrop-filter: blur(12px);
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 30px;
+      z-index: 40;
+      text-align: center;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 360px;
+      background: rgba(22, 10, 42, 0.95);
+      border: 2px solid #a855f7;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 0 40px rgba(168, 85, 247, 0.5);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .modal-title {
+      font-size: 26px;
+      font-weight: 900;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-shadow: 0 0 15px #a855f7;
+    }
+
+    .modal-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      background: rgba(10, 4, 20, 0.6);
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      color: #94a3b8;
+      font-weight: 700;
+    }
+
+    .stat-val {
+      font-size: 20px;
+      font-weight: 900;
+      color: #fbbf24;
+    }
+
+    .modal-btn {
+      background: linear-gradient(135deg, #a855f7, #ec4899);
+      border: none;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 12px 20px;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(168, 85, 247, 0.4);
+      transition: all 0.2s;
+    }
+
+    .modal-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(236, 72, 153, 0.6);
+    }
+
+    .reset-counter {
+      font-size: 12px;
+      color: #c084fc;
+      font-weight: 700;
+    }
+
+    /* Touch Controls Overlay para Mobile */
+    .touch-controls {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .touch-half-jump {
+      flex: 1;
+    }
+
+    .touch-half-slide {
+      height: 25%;
+    }
+
+    /* Gaveta de Depuração (Tecla 'D') */
+    .debug-drawer {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(10, 4, 22, 0.95);
+      border-top: 2px solid #a855f7;
+      padding: 12px;
+      z-index: 100;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .debug-drawer.open {
+      display: flex;
+    }
+
+    .debug-title {
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #c084fc;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .debug-buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .dbg-btn {
+      background: rgba(168, 85, 247, 0.15);
+      border: 1px solid rgba(168, 85, 247, 0.5);
+      color: #e9d5ff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 6px 4px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .dbg-btn:hover {
+      background: #a855f7;
+      color: #fff;
+    }
+
+    /* Botão flutuante para abrir debug no mobile */
+    .debug-toggle-btn {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(168, 85, 247, 0.3);
+      border: 1px solid #a855f7;
+      color: #d8b4fe;
+      font-size: 11px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 50;
+      pointer-events: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="game-container" id="game-app">
+    <canvas id="runnerCanvas" width="1080" height="1920"></canvas>
+
+    <!-- Safe Zone Superior (140px) -->
+    <div class="safe-zone-top">
+      <div class="top-bar">
+        <div class="brand-pill">
+          <div class="brand-icon">V5</div>
+          <div class="brand-title">ROXINGO RUNNER</div>
+        </div>
+        <div class="mode-badge" id="modeBadge" onclick="toggleGameMode()">
+          MODO: LIVE CHAT
+        </div>
+      </div>
+
+      <div class="metrics-bar">
+        <div class="metric-chip">
+          <span>🏁</span>
+          <span class="val" id="distMetric">0 m</span>
+        </div>
+        <div class="metric-chip">
+          <span>🪙</span>
+          <span class="val gold" id="coinMetric">0</span>
+        </div>
+        <div class="metric-chip">
+          <span>⭐</span>
+          <span class="val purple" id="scoreMetric">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dock Lateral de Power-ups -->
+    <div class="powerup-dock">
+      <div class="power-icon" id="magnetIcon" title="Ímã Quântico">
+        <span>🧲</span>
+        <span class="power-timer" id="magnetTimer">0s</span>
+      </div>
+      <div class="power-icon" id="shieldIcon" title="Escudo Holográfico">
+        <span>🛡️</span>
+        <span class="power-timer" id="shieldTimer">1</span>
+      </div>
+      <div class="power-icon" id="nitroIcon" title="Hiper Nitro">
+        <span>⚡</span>
+        <span class="power-timer" id="nitroTimer">0s</span>
+      </div>
+    </div>
+
+    <!-- Banner Flutuante de Presentes / Boosts -->
+    <div class="gift-banner" id="giftBanner">
+      🌹 SUPER NITRO ATIVADO!
+    </div>
+
+    <!-- Safe Zone Inferior (180px para Live) -->
+    <div class="safe-zone-bottom">
+      <div class="live-command-hint" id="liveCmdHint">
+        <div class="cmd-pill" onclick="simulateCommand('1')">
+          <span class="num">1</span> Pular
+        </div>
+        <div class="cmd-pill" onclick="simulateCommand('2')">
+          <span class="num">2</span> Super Pulo
+        </div>
+        <div class="cmd-pill" onclick="simulateCommand('3')">
+          <span class="num">3</span> Slide
+        </div>
+        <div class="cmd-pill gift" onclick="simulateGift('Rose')">
+          <span class="num">🌹</span> Nitro 5x
+        </div>
+      </div>
+    </div>
+
+    <!-- Touch Controls Invisíveis para Jogador Solo / Mobile -->
+    <div class="touch-controls" id="touchControls">
+      <div class="touch-half-jump" id="touchJumpZone"></div>
+      <div class="touch-half-slide" id="touchSlideZone"></div>
+    </div>
+
+    <!-- Modal de Vitória / Rodada / Fim -->
+    <div class="modal-overlay" id="roundModal">
+      <div class="modal-card">
+        <div class="modal-title" id="modalTitle">RODADA CONCLUÍDA!</div>
+        <div class="modal-stats">
+          <div class="stat-item">
+            <span class="stat-label">Distância</span>
+            <span class="stat-val" id="statDist">1.250 m</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Moedas V5</span>
+            <span class="stat-val" id="statCoins">48</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Pontuação</span>
+            <span class="stat-val" id="statScore">14.850</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">MVP do Chat</span>
+            <span class="stat-val" id="statMvp">@RoxFan_01</span>
+          </div>
+        </div>
+        <button class="modal-btn" onclick="restartGame()">CORRER NOVAMENTE</button>
+        <div class="reset-counter" id="resetCounter">Auto-reset em 5s...</div>
+      </div>
+    </div>
+
+    <!-- Botão de Depuração Tecla 'D' -->
+    <div class="debug-toggle-btn" onclick="toggleDebugDrawer()" title="Gaveta de Depuração (D)">
+      D
+    </div>
+
+    <!-- Gaveta de Depuração Pré-Live -->
+    <div class="debug-drawer" id="debugDrawer">
+      <div class="debug-title">
+        <span>BANCADA DE TESTE — ROXINGO RUNNER</span>
+        <span onclick="toggleDebugDrawer()" style="cursor:pointer;">✕</span>
+      </div>
+      <div class="debug-buttons">
+        <button class="dbg-btn" onclick="triggerJump()">▲ Pulo (1)</button>
+        <button class="dbg-btn" onclick="triggerDoubleJump()">▲▲ Duplo (2)</button>
+        <button class="dbg-btn" onclick="triggerSlide()">▼ Slide (3)</button>
+        <button class="dbg-btn" onclick="activateMagnet(8)">🧲 Ímã 8s</button>
+        <button class="dbg-btn" onclick="activateShield()">🛡️ Escudo</button>
+        <button class="dbg-btn" onclick="activateNitro(6)">⚡ Nitro 6s</button>
+        <button class="dbg-btn" onclick="simulateGift('Rose')">🌹 Rosa 5x</button>
+        <button class="dbg-btn" onclick="simulateGift('Lion')">🦁 Leão 50x</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Inclusão do V5 Live Game SDK -->
+  <script src="../../sdk/v5_live_game_sdk.js"></script>
+
+  <script>
+    // =========================================================================
+    // SINTETIZADOR PROCEDURAL DE ÁUDIO (WEB AUDIO API - ZERO DEPENDÊNCIA DE MP3)
+    // =========================================================================
+    class RoxingoAudioSynth {
+      constructor() {
+        this.ctx = null;
+        this.musicInterval = null;
+        this.step = 0;
+        this.musicNotes = [220, 261.6, 293.7, 329.6, 392.0, 440.0, 523.3, 587.3];
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) {
+            this.ctx = new AudioContext();
+          }
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      playJump() {
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          const now = this.ctx.currentTime;
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(300, now);
+          osc.frequency.exponentialRampToValueAtTime(750, now + 0.15);
+          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.linearRampToValueAtTime(0.01, now + 0.15);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.15);
+        } catch (e) {}
+      }
+
+      playDoubleJump() {
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          [520, 780].forEach((freq, i) => {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + i * 0.05);
+            gain.gain.setValueAtTime(0.25, now + i * 0.05);
+            gain.gain.linearRampToValueAtTime(0.01, now + i * 0.05 + 0.15);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now + i * 0.05);
+            osc.stop(now + i * 0.05 + 0.15);
+          });
+        } catch (e) {}
+      }
+
+      playSlide() {
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const bufferSize = this.ctx.sampleRate * 0.2;
+          const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = Math.random() * 2 - 1;
+          }
+          const noise = this.ctx.createBufferSource();
+          noise.buffer = buffer;
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(1000, this.ctx.currentTime);
+          filter.frequency.linearRampToValueAtTime(400, this.ctx.currentTime + 0.2);
+          const gain = this.ctx.createGain();
+          gain.gain.setValueAtTime(0.18, this.ctx.currentTime);
+          gain.gain.linearRampToValueAtTime(0.01, this.ctx.currentTime + 0.2);
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.ctx.destination);
+          noise.start();
+        } catch (e) {}
+      }
+
+      playCoin() {
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(987.77, now); // B5
+          osc.frequency.setValueAtTime(1318.51, now + 0.06); // E6
+          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.linearRampToValueAtTime(0.01, now + 0.18);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.18);
+        } catch (e) {}
+      }
+
+      playPowerup() {
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(200, now);
+          osc.frequency.exponentialRampToValueAtTime(1200, now + 0.35);
+          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.linearRampToValueAtTime(0.01, now + 0.35);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        } catch (e) {}
+      }
+
+      playHit() {
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(150, now);
+          osc.frequency.exponentialRampToValueAtTime(40, now + 0.25);
+          gain.gain.setValueAtTime(0.3, now);
+          gain.gain.linearRampToValueAtTime(0.01, now + 0.25);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        } catch (e) {}
+      }
+
+      playVictory() {
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          const chords = [523.25, 659.25, 783.99, 1046.50]; // C Major
+          chords.forEach((freq, idx) => {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.1);
+            gain.gain.setValueAtTime(0.25, now + idx * 0.1);
+            gain.gain.linearRampToValueAtTime(0.01, now + idx * 0.1 + 0.4);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now + idx * 0.1);
+            osc.stop(now + idx * 0.1 + 0.4);
+          });
+        } catch (e) {}
+      }
+
+      startBGM() {
+        if (this.musicInterval) return;
+        this.init();
+        this.musicInterval = setInterval(() => {
+          if (!this.ctx || gameState !== 'PLAYING') return;
+          try {
+            const now = this.ctx.currentTime;
+            // Synth Bassline Chiptune 120 BPM
+            const bass = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            bass.type = 'triangle';
+            const f = (this.step % 4 === 0) ? 110 : (this.step % 2 === 0 ? 146.8 : 130.8);
+            bass.frequency.setValueAtTime(f, now);
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.linearRampToValueAtTime(0.005, now + 0.2);
+            bass.connect(gain);
+            gain.connect(this.ctx.destination);
+            bass.start(now);
+            bass.stop(now + 0.2);
+
+            this.step++;
+          } catch (e) {}
+        }, 250);
+      }
+
+      stopBGM() {
+        if (this.musicInterval) {
+          clearInterval(this.musicInterval);
+          this.musicInterval = null;
+        }
+      }
+    }
+
+    const audio = new RoxingoAudioSynth();
+
+    // =========================================================================
+    // CONFIGURAÇÃO, ESTADO E ENTIDADES DO JOGO
+    // =========================================================================
+    const canvas = document.getElementById('runnerCanvas');
+    const ctx = canvas.getContext('2d');
+
+    // Resolução Interna Estrita 9:16 (1080 x 1920)
+    const V_WIDTH = 1080;
+    const V_HEIGHT = 1920;
+
+    let gameState = 'PLAYING'; // 'PLAYING', 'ROUND_OVER'
+    let gameMode = 'LIVE';    // 'LIVE', 'SOLO'
+    let roundDuration = 60;   // 60s por rodada
+    let roundTimeLeft = 60;
+    let roundTimer = null;
+
+    // Métricas
+    let distance = 0;
+    let coins = 0;
+    let score = 0;
+    let mvpContributor = '@V5_Fan';
+    let mvpPoints = 0;
+
+    // Física e Movimento
+    const BASE_SPEED = 14;
+    let currentSpeed = BASE_SPEED;
+    const GRAVITY = 1.35;
+    const JUMP_FORCE = -30;
+    const DOUBLE_JUMP_FORCE = -27;
+
+    // O Mascote ROXINGO
+    const roxingo = {
+      x: 180,
+      y: 1200,
+      width: 110,
+      height: 120,
+      vy: 0,
+      isGrounded: false,
+      isJumping: false,
+      canDoubleJump: true,
+      isSliding: false,
+      slideTimer: 0,
+      rotation: 0,
+      runCycle: 0,
+      trail: [],
+      // Power-ups
+      hasMagnet: false,
+      magnetTimer: 0,
+      hasShield: false,
+      hasNitro: false,
+      nitroTimer: 0,
+      blinkTimer: 0
+    };
+
+    // Coleções de Mundo
+    let platforms = [];
+    let worldCoins = [];
+    let obstacles = [];
+    let powerupItems = [];
+    let particles = [];
+
+    // Fundo Parallax (4 Camadas)
+    let stars = [];
+    let skylineFar = [];
+    let skylineMid = [];
+    let bgOffsetFar = 0;
+    let bgOffsetMid = 0;
+
+    // =========================================================================
+    // INICIALIZAÇÃO DE CENÁRIO E OBJETOS
+    // =========================================================================
+    function initParallax() {
+      stars = [];
+      for (let i = 0; i < 70; i++) {
+        stars.push({
+          x: Math.random() * V_WIDTH,
+          y: Math.random() * (V_HEIGHT * 0.65),
+          size: Math.random() * 3 + 1,
+          twinkle: Math.random() * Math.PI * 2
+        });
+      }
+
+      skylineFar = [];
+      for (let x = 0; x < V_WIDTH + 400; x += 140) {
+        skylineFar.push({
+          x: x,
+          width: 100 + Math.random() * 80,
+          height: 350 + Math.random() * 300,
+          color: 'rgba(30, 16, 53, 0.65)',
+          hasSign: Math.random() > 0.6,
+          signText: ['V5', 'APOLLO', 'AI', 'GAMES'][Math.floor(Math.random() * 4)]
+        });
+      }
+
+      skylineMid = [];
+      for (let x = 0; x < V_WIDTH + 400; x += 180) {
+        skylineMid.push({
+          x: x,
+          width: 120 + Math.random() * 100,
+          height: 250 + Math.random() * 250,
+          color: 'rgba(48, 24, 84, 0.85)'
+        });
+      }
+    }
+
+    function initPlatforms() {
+      platforms = [];
+      worldCoins = [];
+      obstacles = [];
+      powerupItems = [];
+
+      // Plataforma inicial garantida sob o Roxingo
+      platforms.push({
+        x: 0,
+        y: 1350,
+        width: 1200,
+        height: 570
+      });
+
+      // Gerar próximos blocos à frente
+      let lastX = 1200;
+      for (let i = 0; i < 6; i++) {
+        const gap = 140 + Math.random() * 160;
+        const width = 600 + Math.random() * 500;
+        const y = 1300 + (Math.random() * 120 - 60);
+        platforms.push({ x: lastX + gap, y: y, width: width, height: 600 });
+        populatePlatform(lastX + gap, y, width);
+        lastX += gap + width;
+      }
+    }
+
+    function populatePlatform(platX, platY, platW) {
+      // Moedas V5 Ouro
+      const coinCount = Math.floor(Math.random() * 5) + 3;
+      const startX = platX + 100 + Math.random() * (platW - 350);
+      for (let c = 0; c < coinCount; c++) {
+        worldCoins.push({
+          x: startX + c * 50,
+          y: platY - 60 - (Math.sin(c * 0.6) * 40),
+          radius: 18,
+          rotation: Math.random() * Math.PI,
+          collected: false
+        });
+      }
+
+      // Obstáculos (Barreira Elétrica ou Drone Cibernético)
+      if (Math.random() > 0.35) {
+        const isDrone = Math.random() > 0.5;
+        obstacles.push({
+          x: platX + platW * 0.6,
+          y: isDrone ? platY - 140 : platY - 60,
+          width: isDrone ? 70 : 40,
+          height: isDrone ? 50 : 60,
+          type: isDrone ? 'DRONE' : 'BARRIER',
+          hoverOffset: Math.random() * Math.PI * 2
+        });
+      }
+
+      // Power-up Raro
+      if (Math.random() > 0.75) {
+        const types = ['MAGNET', 'SHIELD', 'NITRO'];
+        const chosen = types[Math.floor(Math.random() * types.length)];
+        powerupItems.push({
+          x: platX + platW * 0.35,
+          y: platY - 90,
+          type: chosen,
+          collected: false,
+          bobTimer: 0
+        });
+      }
+    }
+
+    // =========================================================================
+    // LOOP PRINCIPAL & FÍSICA
+    // =========================================================================
+    let lastTimestamp = 0;
+
+    function gameLoop(timestamp) {
+      const dt = Math.min((timestamp - lastTimestamp) / 1000, 0.1);
+      lastTimestamp = timestamp;
+
+      if (gameState === 'PLAYING') {
+        update(dt);
+      }
+      render();
+
+      requestAnimationFrame(gameLoop);
+    }
+
+    function update(dt) {
+      // Ajuste de velocidade com Nitro
+      currentSpeed = roxingo.hasNitro ? BASE_SPEED * 1.9 : BASE_SPEED;
+
+      // Deslocamento de Cenário & Métricas
+      distance += currentSpeed * dt * 3.5;
+      score = Math.floor(distance * 10 + coins * 50);
+
+      // Atualizar HUD
+      document.getElementById('distMetric').textContent = `${Math.floor(distance)} m`;
+      document.getElementById('coinMetric').textContent = coins;
+      document.getElementById('scoreMetric').textContent = score;
+
+      // Atualizar Timers de Power-ups
+      if (roxingo.hasMagnet) {
+        roxingo.magnetTimer -= dt;
+        document.getElementById('magnetTimer').textContent = `${Math.ceil(roxingo.magnetTimer)}s`;
+        if (roxingo.magnetTimer <= 0) {
+          roxingo.hasMagnet = false;
+          document.getElementById('magnetIcon').classList.remove('active');
+        }
+      }
+
+      if (roxingo.hasNitro) {
+        roxingo.nitroTimer -= dt;
+        document.getElementById('nitroTimer').textContent = `${Math.ceil(roxingo.nitroTimer)}s`;
+        if (roxingo.nitroTimer <= 0) {
+          roxingo.hasNitro = false;
+          document.getElementById('nitroIcon').classList.remove('active');
+        }
+      }
+
+      // Temporizador de Slide
+      if (roxingo.isSliding) {
+        roxingo.slideTimer -= dt;
+        if (roxingo.slideTimer <= 0) {
+          roxingo.isSliding = false;
+          roxingo.height = 120;
+        }
+      }
+
+      // Física do Roxingo
+      roxingo.vy += GRAVITY;
+      roxingo.y += roxingo.vy;
+
+      // Rastro de partículas no chão ou ar
+      roxingo.runCycle += currentSpeed * 0.08;
+      if (roxingo.hasNitro || Math.random() > 0.4) {
+        roxingo.trail.push({
+          x: roxingo.x + (Math.random() * 20 - 10),
+          y: roxingo.y + roxingo.height * 0.5,
+          color: roxingo.hasNitro ? '#f59e0b' : '#a855f7',
+          radius: roxingo.hasNitro ? 16 : 8,
+          alpha: 0.8
+        });
+      }
+
+      // Detecção de Plataforma / Piso
+      let onGround = false;
+      const roxFeet = roxingo.y + roxingo.height;
+      const roxBox = {
+        left: roxingo.x - roxingo.width * 0.35,
+        right: roxingo.x + roxingo.width * 0.35,
+        bottom: roxingo.y + roxingo.height,
+        top: roxingo.y
+      };
+
+      for (let p of platforms) {
+        if (roxBox.right > p.x && roxBox.left < p.x + p.width) {
+          if (roxFeet >= p.y && roxFeet - roxingo.vy <= p.y + 25) {
+            roxingo.y = p.y - roxingo.height;
+            roxingo.vy = 0;
+            onGround = true;
+            roxingo.isGrounded = true;
+            roxingo.isJumping = false;
+            roxingo.canDoubleJump = true;
+            roxingo.rotation = 0;
+            break;
+          }
+        }
+      }
+
+      if (!onGround) {
+        roxingo.isGrounded = false;
+      }
+
+      // Rotação acrobática durante pulo duplo
+      if (!roxingo.isGrounded && !roxingo.canDoubleJump) {
+        roxingo.rotation += 0.15;
+      }
+
+      // Mover Plataformas para a Esquerda
+      for (let p of platforms) {
+        p.x -= currentSpeed;
+      }
+
+      // Remover plataformas antigas e criar novas à frente
+      if (platforms.length > 0 && platforms[0].x + platforms[0].width < -200) {
+        platforms.shift();
+      }
+
+      const lastPlat = platforms[platforms.length - 1];
+      if (lastPlat && lastPlat.x + lastPlat.width < V_WIDTH + 800) {
+        const gap = 150 + Math.random() * 170;
+        const width = 600 + Math.random() * 550;
+        const y = 1300 + (Math.random() * 120 - 60);
+        const newX = lastPlat.x + lastPlat.width + gap;
+        platforms.push({ x: newX, y: y, width: width, height: 600 });
+        populatePlatform(newX, y, width);
+      }
+
+      // Mover Moedas & Detecção de Coleta
+      for (let c of worldCoins) {
+        c.x -= currentSpeed;
+        c.rotation += 0.05;
+
+        // Efeito Ímã Quântico
+        if (roxingo.hasMagnet && !c.collected) {
+          const dx = roxingo.x - c.x;
+          const dy = (roxingo.y + roxingo.height * 0.5) - c.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 450) {
+            c.x += (dx / dist) * 25;
+            c.y += (dy / dist) * 25;
+          }
+        }
+
+        // Colisão com Moeda
+        if (!c.collected) {
+          const dx = (roxingo.x + 20) - c.x;
+          const dy = (roxingo.y + roxingo.height * 0.5) - c.y;
+          if (Math.hypot(dx, dy) < roxingo.width * 0.5 + c.radius) {
+            c.collected = true;
+            coins++;
+            audio.playCoin();
+            // Efeito visual de coleta
+            for (let i = 0; i < 6; i++) {
+              particles.push({
+                x: c.x,
+                y: c.y,
+                vx: (Math.random() - 0.5) * 8,
+                vy: (Math.random() - 0.5) * 8,
+                color: '#fbbf24',
+                radius: 4,
+                alpha: 1
+              });
+            }
+          }
+        }
+      }
+      worldCoins = worldCoins.filter(c => c.x > -100 && !c.collected);
+
+      // Mover Power-up Itens
+      for (let pw of powerupItems) {
+        pw.x -= currentSpeed;
+        pw.bobTimer += dt * 4;
+        const curY = pw.y + Math.sin(pw.bobTimer) * 12;
+
+        if (!pw.collected) {
+          const dx = roxingo.x - pw.x;
+          const dy = (roxingo.y + roxingo.height * 0.5) - curY;
+          if (Math.hypot(dx, dy) < 60) {
+            pw.collected = true;
+            audio.playPowerup();
+            if (pw.type === 'MAGNET') activateMagnet(8);
+            if (pw.type === 'SHIELD') activateShield();
+            if (pw.type === 'NITRO') activateNitro(6);
+          }
+        }
+      }
+      powerupItems = powerupItems.filter(pw => pw.x > -100 && !pw.collected);
+
+      // Mover Obstáculos e Colisão
+      for (let obs of obstacles) {
+        obs.x -= currentSpeed;
+        if (obs.type === 'DRONE') {
+          obs.hoverOffset += dt * 3;
+        }
+
+        const obsCurY = obs.type === 'DRONE' ? obs.y + Math.sin(obs.hoverOffset) * 15 : obs.y;
+
+        // Caixa de colisão simples
+        const hitX = roxingo.x + roxingo.width * 0.35 > obs.x && roxingo.x - roxingo.width * 0.35 < obs.x + obs.width;
+        const hitY = roxingo.y + roxingo.height > obsCurY && roxingo.y < obsCurY + obs.height;
+
+        if (hitX && hitY) {
+          // Se estiver com Nitro: Destrói obstáculo com explosão!
+          if (roxingo.hasNitro) {
+            obs.x = -999;
+            audio.playHit();
+            createExplosion(obs.x + 30, obsCurY + 20, '#f59e0b');
+          }
+          // Se estiver com Escudo: Absorve o impacto
+          else if (roxingo.hasShield) {
+            roxingo.hasShield = false;
+            document.getElementById('shieldIcon').classList.remove('active');
+            obs.x = -999;
+            audio.playHit();
+            createExplosion(roxingo.x, roxingo.y + 40, '#38bdf8');
+          }
+          // Se estiver em Slide passando sob o Drone: Esquiva perfeita!
+          else if (roxingo.isSliding && obs.type === 'DRONE') {
+            // Esquivou com sucesso
+          }
+          // Colisão Real: Queda / Reposicionamento
+          else {
+            handleCollision();
+            break;
+          }
+        }
+      }
+      obstacles = obstacles.filter(obs => obs.x > -100);
+
+      // Queda no Abismo entre Prédios
+      if (roxingo.y > V_HEIGHT + 100) {
+        handleFall();
+      }
+
+      // Atualizar Partículas & Rastros
+      for (let t of roxingo.trail) {
+        t.alpha -= 0.04;
+        t.radius *= 0.95;
+      }
+      roxingo.trail = roxingo.trail.filter(t => t.alpha > 0);
+
+      for (let p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.alpha -= 0.03;
+      }
+      particles = particles.filter(p => p.alpha > 0);
+
+      // Parallax offsets
+      bgOffsetFar = (bgOffsetFar + currentSpeed * 0.15) % V_WIDTH;
+      bgOffsetMid = (bgOffsetMid + currentSpeed * 0.4) % V_WIDTH;
+    }
+
+    function createExplosion(x, y, color) {
+      for (let i = 0; i < 16; i++) {
+        particles.push({
+          x: x,
+          y: y,
+          vx: (Math.random() - 0.5) * 16,
+          vy: (Math.random() - 0.5) * 16,
+          color: color,
+          radius: Math.random() * 6 + 3,
+          alpha: 1
+        });
+      }
+    }
+
+    function handleCollision() {
+      audio.playHit();
+      createExplosion(roxingo.x, roxingo.y + 40, '#ef4444');
+      // No Modo Live, colisão reduz moedas e dá impulso para frente (nunca mata a live!)
+      if (gameMode === 'LIVE') {
+        coins = Math.max(0, coins - 5);
+        roxingo.vy = -18; // Pulo de recuperação
+      } else {
+        // No Modo Solo, encerra a corrida e abre modal
+        finishRound('FIM DE CORRIDA!');
+      }
+    }
+
+    function handleFall() {
+      audio.playHit();
+      if (gameMode === 'LIVE') {
+        // Respawn imediato na plataforma mais próxima
+        const nextP = platforms.find(p => p.x + p.width > roxingo.x) || platforms[0];
+        roxingo.y = nextP.y - 250;
+        roxingo.vy = 0;
+      } else {
+        finishRound('QUEDA DO PRÉDIO!');
+      }
+    }
+
+    // =========================================================================
+    // RENDERIZAÇÃO ESTÉTICA CYBERPUNK AAA
+    // =========================================================================
+    function render() {
+      ctx.clearRect(0, 0, V_WIDTH, V_HEIGHT);
+
+      // 1. Céu Gradiente Noturno Espacial
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, V_HEIGHT);
+      skyGrad.addColorStop(0, '#04010a');
+      skyGrad.addColorStop(0.5, '#120524');
+      skyGrad.addColorStop(1, '#080214');
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, V_WIDTH, V_HEIGHT);
+
+      // 2. Estrelas Cintilantes
+      ctx.fillStyle = '#ffffff';
+      stars.forEach(st => {
+        st.twinkle += 0.05;
+        ctx.globalAlpha = 0.3 + Math.sin(st.twinkle) * 0.4;
+        ctx.fillRect(st.x, st.y, st.size, st.size);
+      });
+      ctx.globalAlpha = 1.0;
+
+      // 3. Lua Holográfica Gigante V5
+      ctx.save();
+      ctx.strokeStyle = 'rgba(168, 85, 247, 0.4)';
+      ctx.lineWidth = 3;
+      ctx.setLineDash([12, 6]);
+      ctx.beginPath();
+      ctx.arc(V_WIDTH * 0.75, 420, 110, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.fillStyle = 'rgba(168, 85, 247, 0.12)';
+      ctx.fill();
+      ctx.setLineDash([]);
+      ctx.font = '900 34px sans-serif';
+      ctx.fillStyle = 'rgba(216, 180, 254, 0.6)';
+      ctx.textAlign = 'center';
+      ctx.fillText('V5 APOLLO', V_WIDTH * 0.75, 432);
+      ctx.restore();
+
+      // 4. Skyline Distante (Parallax Far)
+      ctx.save();
+      ctx.translate(-bgOffsetFar, 0);
+      skylineFar.forEach(b => {
+        ctx.fillStyle = b.color;
+        ctx.fillRect(b.x, 1400 - b.height, b.width, b.height);
+        if (b.hasSign) {
+          ctx.fillStyle = '#ec4899';
+          ctx.shadowColor = '#ec4899';
+          ctx.shadowBlur = 10;
+          ctx.font = 'bold 16px sans-serif';
+          ctx.fillText(b.signText, b.x + 10, 1400 - b.height + 25);
+          ctx.shadowBlur = 0;
+        }
+      });
+      // Segunda cópia para loop contínuo
+      ctx.translate(V_WIDTH, 0);
+      skylineFar.forEach(b => {
+        ctx.fillStyle = b.color;
+        ctx.fillRect(b.x, 1400 - b.height, b.width, b.height);
+      });
+      ctx.restore();
+
+      // 5. Skyline Médio (Parallax Mid)
+      ctx.save();
+      ctx.translate(-bgOffsetMid, 0);
+      skylineMid.forEach(b => {
+        ctx.fillStyle = b.color;
+        ctx.fillRect(b.x, 1420 - b.height, b.width, b.height);
+        // Janelas iluminadas neon
+        ctx.fillStyle = 'rgba(251, 191, 36, 0.2)';
+        for (let wy = 1420 - b.height + 30; wy < 1400; wy += 40) {
+          for (let wx = b.x + 15; wx < b.x + b.width - 20; wx += 25) {
+            if (Math.sin(wx + wy) > 0.1) {
+              ctx.fillRect(wx, wy, 10, 16);
+            }
+          }
+        }
+      });
+      ctx.translate(V_WIDTH, 0);
+      skylineMid.forEach(b => {
+        ctx.fillStyle = b.color;
+        ctx.fillRect(b.x, 1420 - b.height, b.width, b.height);
+      });
+      ctx.restore();
+
+      // 6. Plataformas / Telhados em Primeiro Plano
+      platforms.forEach(p => {
+        // Fachada do Prédio
+        const platGrad = ctx.createLinearGradient(0, p.y, 0, p.y + p.height);
+        platGrad.addColorStop(0, '#1a0b2e');
+        platGrad.addColorStop(0.3, '#0e051a');
+        platGrad.addColorStop(1, '#05020a');
+        ctx.fillStyle = platGrad;
+        ctx.fillRect(p.x, p.y, p.width, p.height);
+
+        // Borda Superior Neon Roxa / Rosa
+        ctx.fillStyle = '#a855f7';
+        ctx.shadowColor = '#a855f7';
+        ctx.shadowBlur = 15;
+        ctx.fillRect(p.x, p.y, p.width, 10);
+
+        ctx.fillStyle = '#f472b6';
+        ctx.fillRect(p.x, p.y + 10, p.width, 4);
+        ctx.shadowBlur = 0;
+
+        // Detalhes Estruturais (Painéis e Tubulações)
+        ctx.strokeStyle = 'rgba(168, 85, 247, 0.15)';
+        ctx.lineWidth = 2;
+        for (let lx = p.x + 80; lx < p.x + p.width - 40; lx += 120) {
+          ctx.beginPath();
+          ctx.moveTo(lx, p.y + 14);
+          ctx.lineTo(lx, p.y + p.height);
+          ctx.stroke();
+        }
+      });
+
+      // 7. Renderizar Moedas V5 Ouro
+      worldCoins.forEach(c => {
+        ctx.save();
+        ctx.translate(c.x, c.y);
+        ctx.scale(Math.cos(c.rotation), 1);
+
+        // Brilho Dourado
+        ctx.shadowColor = '#fbbf24';
+        ctx.shadowBlur = 15;
+        ctx.fillStyle = '#fbbf24';
+        ctx.beginPath();
+        ctx.arc(0, 0, c.radius, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#fef08a';
+        ctx.beginPath();
+        ctx.arc(0, 0, c.radius * 0.75, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#78350f';
+        ctx.font = 'bold 15px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('$', 0, 1);
+        ctx.restore();
+      });
+
+      // 8. Renderizar Power-ups Flutuantes
+      powerupItems.forEach(pw => {
+        const py = pw.y + Math.sin(pw.bobTimer) * 12;
+        ctx.save();
+        ctx.translate(pw.x, py);
+
+        ctx.shadowColor = pw.type === 'MAGNET' ? '#ec4899' : (pw.type === 'SHIELD' ? '#38bdf8' : '#f59e0b');
+        ctx.shadowBlur = 20;
+
+        ctx.fillStyle = 'rgba(15, 7, 30, 0.9)';
+        ctx.strokeStyle = ctx.shadowColor;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.roundRect(-24, -24, 48, 48, 12);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.font = '24px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const icon = pw.type === 'MAGNET' ? '🧲' : (pw.type === 'SHIELD' ? '🛡️' : '⚡');
+        ctx.fillText(icon, 0, 2);
+        ctx.restore();
+      });
+
+      // 9. Renderizar Obstáculos (Barreiras ou Drones)
+      obstacles.forEach(obs => {
+        ctx.save();
+        const oy = obs.type === 'DRONE' ? obs.y + Math.sin(obs.hoverOffset) * 15 : obs.y;
+        ctx.translate(obs.x, oy);
+
+        if (obs.type === 'BARRIER') {
+          // Barreira Laser Alta Tensão
+          ctx.shadowColor = '#ef4444';
+          ctx.shadowBlur = 18;
+          ctx.fillStyle = '#ef4444';
+          ctx.fillRect(0, 0, obs.width, obs.height);
+
+          // Pinos laterais
+          ctx.fillStyle = '#991b1b';
+          ctx.fillRect(-6, 0, 6, obs.height);
+          ctx.fillRect(obs.width, 0, 6, obs.height);
+
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(4, 8, obs.width - 8, obs.height - 16);
+        } else {
+          // Drone de Patrulha Cibernética
+          ctx.shadowColor = '#ec4899';
+          ctx.shadowBlur = 20;
+          ctx.fillStyle = '#1e1b4b';
+          ctx.beginPath();
+          ctx.roundRect(0, 0, obs.width, obs.height, 8);
+          ctx.fill();
+
+          // Olho Laser Vermelho Central
+          ctx.fillStyle = '#ef4444';
+          ctx.beginPath();
+          ctx.arc(obs.width * 0.5, obs.height * 0.5, 9, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Hélices
+          ctx.fillStyle = '#38bdf8';
+          ctx.fillRect(-10, -4, 20, 4);
+          ctx.fillRect(obs.width - 10, -4, 20, 4);
+        }
+        ctx.restore();
+      });
+
+      // 10. Rastro e Partículas
+      roxingo.trail.forEach(t => {
+        ctx.save();
+        ctx.fillStyle = t.color;
+        ctx.globalAlpha = t.alpha;
+        ctx.beginPath();
+        ctx.arc(t.x, t.y, t.radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+
+      particles.forEach(p => {
+        ctx.save();
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = p.alpha;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+
+      // 11. O MASCOTE ROXINGO (RENDERIZAÇÃO PROCEDURAL DINÂMICA)
+      drawRoxingo();
+    }
+
+    function drawRoxingo() {
+      ctx.save();
+      ctx.translate(roxingo.x, roxingo.y + roxingo.height * 0.5);
+
+      if (roxingo.rotation !== 0) {
+        ctx.rotate(roxingo.rotation);
+      }
+
+      // Se estiver em Slide: achata altura
+      const currentHeight = roxingo.isSliding ? roxingo.height * 0.55 : roxingo.height;
+      const scale = roxingo.isSliding ? 0.75 : 1.0;
+
+      // Aura de Nitro ou Escudo
+      if (roxingo.hasNitro) {
+        ctx.shadowColor = '#f59e0b';
+        ctx.shadowBlur = 35;
+        ctx.strokeStyle = 'rgba(245, 158, 11, 0.8)';
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 75, 65, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      if (roxingo.hasShield) {
+        ctx.shadowColor = '#38bdf8';
+        ctx.shadowBlur = 25;
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.85)';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 72, 62, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // Cauda Ondulante Roxa com Brilho Neon
+      const tailWiggle = Math.sin(roxingo.runCycle * 1.5) * 15;
+      ctx.save();
+      ctx.strokeStyle = '#a855f7';
+      ctx.shadowColor = '#a855f7';
+      ctx.shadowBlur = 18;
+      ctx.lineWidth = 18;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-35, 10);
+      ctx.quadraticCurveTo(-65, tailWiggle - 10, -50 + tailWiggle * 0.5, tailWiggle - 35);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#f472b6';
+      ctx.lineWidth = 8;
+      ctx.beginPath();
+      ctx.moveTo(-35, 10);
+      ctx.quadraticCurveTo(-65, tailWiggle - 10, -50 + tailWiggle * 0.5, tailWiggle - 35);
+      ctx.stroke();
+      ctx.restore();
+
+      // Corpo Central (Gordinho & Fofo)
+      ctx.shadowColor = '#a855f7';
+      ctx.shadowBlur = 15;
+      ctx.fillStyle = '#9333ea';
+      ctx.beginPath();
+      ctx.ellipse(0, 5, 38 * scale, 32 * scale, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Barriguinha Violeta Clara
+      ctx.fillStyle = '#c084fc';
+      ctx.beginPath();
+      ctx.ellipse(8, 7, 24 * scale, 20 * scale, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Pernas / Patas em Movimento de Corrida
+      const legOffset = Math.sin(roxingo.runCycle) * 22;
+      ctx.fillStyle = '#7e22ce';
+      // Pata Esquerda
+      ctx.beginPath();
+      ctx.ellipse(-14, 28 + legOffset * 0.4, 9, 14, 0.2, 0, Math.PI * 2);
+      ctx.fill();
+      // Pata Direita
+      ctx.beginPath();
+      ctx.ellipse(14, 28 - legOffset * 0.4, 9, 14, -0.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Tênis Cibernéticos Rosa Neon
+      ctx.fillStyle = '#ec4899';
+      ctx.shadowColor = '#ec4899';
+      ctx.shadowBlur = 8;
+      ctx.fillRect(-22, 36 + legOffset * 0.4, 18, 9);
+      ctx.fillRect(8, 36 - legOffset * 0.4, 18, 9);
+      ctx.shadowBlur = 0;
+
+      // Cabeça do Roxingo
+      ctx.fillStyle = '#9333ea';
+      ctx.beginPath();
+      ctx.arc(16, -22 * scale, 28 * scale, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Orelhas Cibernéticas Estilizadas
+      ctx.fillStyle = '#a855f7';
+      ctx.strokeStyle = '#ec4899';
+      ctx.lineWidth = 2.5;
+
+      // Orelha Esquerda
+      ctx.beginPath();
+      ctx.moveTo(4, -42 * scale);
+      ctx.lineTo(12, -68 * scale);
+      ctx.lineTo(24, -46 * scale);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Orelha Direita
+      ctx.beginPath();
+      ctx.moveTo(22, -44 * scale);
+      ctx.lineTo(34, -66 * scale);
+      ctx.lineTo(40, -42 * scale);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Olhos Expressivos Ciano Neon
+      ctx.fillStyle = '#38bdf8';
+      ctx.shadowColor = '#38bdf8';
+      ctx.shadowBlur = 10;
+      ctx.beginPath();
+      ctx.ellipse(26, -24 * scale, 6, 8, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Brilho da Pupila
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(28, -26 * scale, 2.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Sorriso Confiante
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(22, -15 * scale, 7, 0.1 * Math.PI, 0.8 * Math.PI);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    // =========================================================================
+    // CONTROLES DE MOVIMENTO & INTERAÇÃO
+    // =========================================================================
+    function triggerJump() {
+      if (gameState !== 'PLAYING') return;
+      if (roxingo.isGrounded) {
+        roxingo.vy = JUMP_FORCE;
+        roxingo.isGrounded = false;
+        roxingo.isJumping = true;
+        audio.playJump();
+      } else if (roxingo.canDoubleJump) {
+        triggerDoubleJump();
+      }
+    }
+
+    function triggerDoubleJump() {
+      if (gameState !== 'PLAYING') return;
+      if (!roxingo.isGrounded && roxingo.canDoubleJump) {
+        roxingo.vy = DOUBLE_JUMP_FORCE;
+        roxingo.canDoubleJump = false;
+        audio.playDoubleJump();
+        // Efeito de impulso
+        createExplosion(roxingo.x, roxingo.y + 60, '#c084fc');
+      }
+    }
+
+    function triggerSlide() {
+      if (gameState !== 'PLAYING') return;
+      if (!roxingo.isSliding) {
+        roxingo.isSliding = true;
+        roxingo.slideTimer = 0.65; // 0.65s de slide
+        audio.playSlide();
+      }
+    }
+
+    function activateMagnet(durationSec) {
+      roxingo.hasMagnet = true;
+      roxingo.magnetTimer = durationSec;
+      document.getElementById('magnetIcon').classList.add('active');
+      showGiftBanner('🧲 ÍMÃ QUÂNTICO ATIVADO!');
+    }
+
+    function activateShield() {
+      roxingo.hasShield = true;
+      document.getElementById('shieldIcon').classList.add('active');
+      showGiftBanner('🛡️ ESCUDO HOLOGRÁFICO!');
+    }
+
+    function activateNitro(durationSec) {
+      roxingo.hasNitro = true;
+      roxingo.nitroTimer = durationSec;
+      document.getElementById('nitroIcon').classList.add('active');
+      showGiftBanner('⚡ HIPER NITRO 60 FPS!');
+      audio.playPowerup();
+    }
+
+    function showGiftBanner(text) {
+      const banner = document.getElementById('giftBanner');
+      banner.textContent = text;
+      banner.classList.add('show');
+      setTimeout(() => banner.classList.remove('show'), 3000);
+    }
+
+    // =========================================================================
+    // MODO LIVE INTERATIVA (CHAT & PRESENTES)
+    // =========================================================================
+    function toggleGameMode() {
+      if (gameMode === 'LIVE') {
+        gameMode = 'SOLO';
+        document.getElementById('modeBadge').textContent = 'MODO: SOLO ARCADE';
+        document.getElementById('modeBadge').style.borderColor = '#a855f7';
+        document.getElementById('modeBadge').style.color = '#c084fc';
+        document.getElementById('liveCmdHint').style.display = 'none';
+      } else {
+        gameMode = 'LIVE';
+        document.getElementById('modeBadge').textContent = 'MODO: LIVE CHAT';
+        document.getElementById('modeBadge').style.borderColor = '#f59e0b';
+        document.getElementById('modeBadge').style.color = '#fbbf24';
+        document.getElementById('liveCmdHint').style.display = 'flex';
+      }
+    }
+
+    function simulateCommand(cmd, user = '@Viewer') {
+      if (cmd === '1' || cmd === 'pulo') {
+        triggerJump();
+      } else if (cmd === '2' || cmd === 'duplo') {
+        triggerDoubleJump();
+      } else if (cmd === '3' || cmd === 'slide') {
+        triggerSlide();
+      }
+      registerContributor(user, 10);
+    }
+
+    function simulateGift(giftName, user = '@SuperFan') {
+      if (giftName === 'Rose') {
+        activateNitro(6);
+        coins += 25;
+        registerContributor(user, 100);
+      } else if (giftName === 'Lion') {
+        activateNitro(12);
+        activateShield();
+        activateMagnet(12);
+        coins += 100;
+        registerContributor(user, 1000);
+      }
+    }
+
+    function registerContributor(user, points) {
+      mvpPoints += points;
+      mvpContributor = user;
+    }
+
+    // =========================================================================
+    // CICLO DE RODADA & AUTO-RESET (LEI 5)
+    // =========================================================================
+    function startRoundTimer() {
+      roundTimeLeft = roundDuration;
+      if (roundTimer) clearInterval(roundTimer);
+
+      roundTimer = setInterval(() => {
+        if (gameState !== 'PLAYING') return;
+        roundTimeLeft--;
+        if (roundTimeLeft <= 0) {
+          finishRound('RODADA CONCLUÍDA!');
+        }
+      }, 1000);
+    }
+
+    function finishRound(title) {
+      gameState = 'ROUND_OVER';
+      audio.playVictory();
+
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('statDist').textContent = `${Math.floor(distance)} m`;
+      document.getElementById('statCoins').textContent = coins;
+      document.getElementById('statScore').textContent = score;
+      document.getElementById('statMvp').textContent = mvpContributor;
+
+      document.getElementById('roundModal').classList.add('active');
+
+      // Auto-reset em 5 segundos estrito
+      let autoResetCount = 5;
+      const counterEl = document.getElementById('resetCounter');
+      counterEl.textContent = `Auto-reset em ${autoResetCount}s...`;
+
+      const resetInterval = setInterval(() => {
+        autoResetCount--;
+        counterEl.textContent = `Auto-reset em ${autoResetCount}s...`;
+        if (autoResetCount <= 0) {
+          clearInterval(resetInterval);
+          restartGame();
+        }
+      }, 1000);
+    }
+
+    function restartGame() {
+      document.getElementById('roundModal').classList.remove('active');
+      distance = 0;
+      coins = 0;
+      score = 0;
+      currentSpeed = BASE_SPEED;
+
+      roxingo.y = 1200;
+      roxingo.vy = 0;
+      roxingo.isGrounded = false;
+      roxingo.hasMagnet = false;
+      roxingo.hasShield = false;
+      roxingo.hasNitro = false;
+      roxingo.isSliding = false;
+      roxingo.trail = [];
+
+      document.getElementById('magnetIcon').classList.remove('active');
+      document.getElementById('shieldIcon').classList.remove('active');
+      document.getElementById('nitroIcon').classList.remove('active');
+
+      initPlatforms();
+      gameState = 'PLAYING';
+      startRoundTimer();
+      audio.startBGM();
+    }
+
+    // =========================================================================
+    // MOTOR ANTI-SILÊNCIO (LEI 3)
+    // =========================================================================
+    let lastActionTime = Date.now();
+
+    function resetSilenceTimer() {
+      lastActionTime = Date.now();
+    }
+
+    setInterval(() => {
+      if (gameState !== 'PLAYING' || gameMode !== 'LIVE') return;
+      if (Date.now() - lastActionTime > 2500) {
+        // Chat silencioso por 2.5s: Injeta micro-ação simulada
+        const mockActions = ['1', '2', '3'];
+        const chosen = mockActions[Math.floor(Math.random() * mockActions.length)];
+        const mockUsers = ['@V5_Bot_01', '@Apollo_Fan', '@NeonRider', '@ByteWolf'];
+        const user = mockUsers[Math.floor(Math.random() * mockUsers.length)];
+        simulateCommand(chosen, user);
+        resetSilenceTimer();
+      }
+    }, 1000);
+
+    // =========================================================================
+    // INTEGRAÇÃO COM SDK & PROTOCOLO DE EVENTOS V5
+    // =========================================================================
+    if (window.V5LiveGameSDK) {
+      window.V5LiveGameSDK.init({
+        cartridgeId: 'roxingo_runner',
+        onEvent: (evt) => {
+          resetSilenceTimer();
+          if (evt.type === 'comment') {
+            const comment = String(evt.comment || evt.action || '').trim().toLowerCase();
+            simulateCommand(comment, evt.user || '@LiveChat');
+          } else if (evt.type === 'gift') {
+            simulateGift(evt.giftName || 'Rose', evt.user || '@Gifter');
+          }
+        }
+      });
+    }
+
+    // Escuta direta de BroadcastChannel e CustomEvent
+    try {
+      const bc = new BroadcastChannel('v5_broadcaster_games');
+      bc.onmessage = (msg) => {
+        if (msg.data) {
+          resetSilenceTimer();
+          if (msg.data.type === 'gift') {
+            simulateGift(msg.data.giftName || 'Rose', msg.data.user);
+          } else {
+            simulateCommand(msg.data.comment || msg.data.action, msg.data.user);
+          }
+        }
+      };
+    } catch (e) {}
+
+    window.addEventListener('v5_event', (e) => {
+      if (e.detail) {
+        resetSilenceTimer();
+        if (e.detail.type === 'gift') {
+          simulateGift(e.detail.giftName || 'Rose', e.detail.user);
+        } else {
+          simulateCommand(e.detail.comment || e.detail.action, e.detail.user);
+        }
+      }
+    });
+
+    window.addEventListener('message', (e) => {
+      let data = e.data;
+      if (typeof data === 'string') {
+        try { data = JSON.parse(data); } catch (err) {}
+      }
+      if (data && (data.type || data.action || data.comment)) {
+        resetSilenceTimer();
+        if (data.type === 'gift') {
+          simulateGift(data.giftName || 'Rose', data.user || '@Gifter');
+        } else {
+          simulateCommand(data.comment || data.action || '1', data.user || '@Viewer');
+        }
+      }
+    });
+
+    // =========================================================================
+    // ENTRADA DE TECLADO & TOUCH
+    // =========================================================================
+    window.addEventListener('keydown', (e) => {
+      resetSilenceTimer();
+      audio.init();
+
+      if (e.code === 'KeyD') {
+        toggleDebugDrawer();
+      } else if (e.code === 'ArrowUp' || e.code === 'Space') {
+        triggerJump();
+      } else if (e.code === 'ArrowDown') {
+        triggerSlide();
+      }
+    });
+
+    // Touch no Canvas para Mobile
+    document.getElementById('touchJumpZone').addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      resetSilenceTimer();
+      audio.init();
+      triggerJump();
+    });
+
+    document.getElementById('touchSlideZone').addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      resetSilenceTimer();
+      audio.init();
+      triggerSlide();
+    });
+
+    function toggleDebugDrawer() {
+      const drawer = document.getElementById('debugDrawer');
+      drawer.classList.toggle('open');
+    }
+
+    // Inicialização ao carregar a página
+    window.addEventListener('DOMContentLoaded', () => {
+      initParallax();
+      initPlatforms();
+      startRoundTimer();
+      audio.init();
+
+      // Ler parâmetros da URL
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get('solo') === '1') {
+        toggleGameMode();
+      }
+
+      requestAnimationFrame(gameLoop);
+    });
+  </script>
+</body>
+</html>

@@ -1308,5 +1308,34 @@
     "antiSilence": true,
     "autoResetSeconds": 5,
     "updatedAt": "2026-10-27T13:01:55.695094"
+  },
+  {
+    "slug": "roxingo_runner",
+    "name": "Roxingo Runner: Cyberpunk Dash",
+    "category": "franquia_roxingo",
+    "description": "O jogo autoral insignia da Holding V5 Apollo! Corra pelos telhados cibernéticos com o Roxingo coletando moedas V5 e desviando de barreiras. Modo Solo no teclado/touch e Modo Live Interativa controlado por votos do chat (1, 2, 3) e presentes.",
+    "commands": [
+      "1 (Pulo)",
+      "2 (Duplo Pulo)",
+      "3 (Slide)"
+    ],
+    "gifts": [
+      "Rosa (Nitro 5x + 25 Moedas)",
+      "Leão (Hiper Fênix 50x + Invencibilidade)"
+    ],
+    "status": "HOMOLOGADO",
+    "version": "1.0.0",
+    "path": "/games/roxingo_runner/index.html",
+    "thumbnail": "/games/roxingo_runner/thumbnail.svg",
+    "aspectRatio": "9:16",
+    "resolution": "1080x1920",
+    "safeZones": {
+      "top": "140px",
+      "bottom": "180px"
+    },
+    "soundEngine": "Web Audio API (Procedural)",
+    "antiSilence": true,
+    "autoResetSeconds": 5,
+    "updatedAt": "2026-11-11T23:15:00.000000"
   }
 ]
