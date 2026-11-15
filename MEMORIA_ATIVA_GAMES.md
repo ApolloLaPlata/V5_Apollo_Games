@@ -1,3 +1,9 @@
+# ⚠️ DIRETRIZ ESTRATÉGICA ATUAL DO COMANDANTE SUPREMO (2026-11-15)
+- **Status dos Servidores Oracle VPS:** PAUSADOS ESTRATEGICAMENTE pelo Comandante Supremo. Os servidores não estão mortos, mas estão desligados temporariamente para sanear o ecossistema e evitar simulações. No futuro, quando tudo estiver consolidado, o Comandante religará o servidor.
+- **Regra Absoluta:** Nenhuma simulação ou mock permitido. Se um serviço externo dependente da Oracle estiver offline, deve reportar 'offline_paused' ou HTTP 503 transparente.
+
+---
+
 # MEMÓRIA ATIVA — CAPITANIA V5 GAMES (PLATAFORMA SOBERANA DE JOGOS & STOREFRONT DE LIVES)
 
 **Última Atualização:** 11 de Novembro de 2026  
@@ -185,7 +191,7 @@ O objetivo financeiro e técnico foi alcançado com um acervo proprietário de a
 
 ---
 
-## 5. [08/11/2026] DIRETRIZ GERAL DA COLMEIA: ATIVAÇÃO DA FROTA SOBERANA DE GPUs (21 CONTAS COLAB / 110h DIA) & ROTEAMENTO VIA V5 APOLLO API
+## 5. [08/11/2026] DIRETRIZ GERAL DA COLMEIA: ATIVAÇÃO DA FROTA SOBERANA DE GPUs (Frota de Servidores / 110h DIA) & ROTEAMENTO VIA V5 APOLLO API
 - **Absorção no DNA do V5 Games:**
   - O poder de computação gráfica da Holding (21 GPUs NVIDIA Tesla T4 16GB + TPU v5e = ~110h/dia) está ativo, centralizado e à disposição do V5 Games.
   - **Rota Padrão de IA/GPU:** Qualquer geração de assets, upscaling ou processamento de modelos deve ser despachada via API Central da Holding: https://api.v5apollo.com.
