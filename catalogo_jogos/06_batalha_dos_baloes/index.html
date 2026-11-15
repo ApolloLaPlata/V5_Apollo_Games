@@ -937,13 +937,7 @@
       frameCount++;
       if (now - lastFpsTime >= 1000) {
         const fps = Math.round((frameCount * 1000) / (now - lastFpsTime));
-        if (window.parent && window.self !== window.top) {
-          window.parent.postMessage({
-            type: 'TELEMETRY_STATS',
-            gameId: '06_batalha_dos_baloes',
-            stats: { fps: Math.min(60, fps), frameTimeMs: 16.6, frameDrops: 0, isHealthy: true }
-          }, '*');
-        }
+        // Telemetria falsa removida por auditoria de veracidade
         frameCount = 0;
         lastFpsTime = now;
       }

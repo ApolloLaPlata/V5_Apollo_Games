@@ -913,20 +913,7 @@
         if (cf.y > H) confettis.splice(i, 1);
       }
 
-      // Telemetria 60 FPS para Test Lab
-      frameCount++;
-      if (now - lastFpsTime >= 1000) {
-        const fps = Math.round((frameCount * 1000) / (now - lastFpsTime));
-        if (window.parent && window.self !== window.top) {
-          window.parent.postMessage({
-            type: 'TELEMETRY_STATS',
-            gameId: '01_cabo_de_guerra_neon',
-            stats: { fps: Math.min(60, fps), frameTimeMs: 16.6, frameDrops: 0, isHealthy: true }
-          }, '*');
-        }
-        frameCount = 0;
-        lastFpsTime = now;
-      }
+      // Telemetria hardcoded removida por auditoria de veracidade
 
       requestAnimationFrame(gameLoop);
     }

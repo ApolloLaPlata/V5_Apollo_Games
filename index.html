@@ -1540,19 +1540,7 @@
               <input type="text" id="cockpit-streamer" class="cockpit-input" value="streamer_v5" oninput="updateCockpit()">
             </div>
 
-            <div class="cockpit-form-group">
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <label class="cockpit-label">Token de Licença do Streamer</label>
-                <span id="cockpit-license-badge" style="font-size:10px; font-weight:800; padding:2px 8px; border-radius:999px; background:rgba(34,197,94,0.15); border:1px solid #22c55e; color:#4ade80;">✅ LICENÇA ATIVA</span>
-              </div>
-              <div style="display:flex; gap:6px;">
-                <input type="text" id="cockpit-license-token" class="cockpit-input" value="PRO-V5-STREAMER-777" oninput="updateCockpit()" style="font-family:monospace; font-size:12px;">
-                <button type="button" onclick="verifyCockpitLicense()" style="background:rgba(168,85,247,0.2); border:1px solid #a855f7; color:#d8b4fe; font-size:11px; font-weight:800; padding:0 12px; border-radius:8px; cursor:pointer; white-space:nowrap;">🔍 Checar</button>
-              </div>
-              <div id="cockpit-license-info" style="font-size:11px; color:#94a3b8; margin-top:4px;">
-                Plano: <strong>PRO_MONTHLY</strong> (5 Transmissões Simultâneas) • Validade: Ativa
-              </div>
-            </div>
+
 
             <div class="cockpit-form-group" style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.35); border-radius: var(--radius-sm); padding: 12px; margin-top: 6px;">
               <label style="display:flex; align-items:center; gap:8px; cursor:pointer; color: #34d399; font-weight:800; font-size:12.5px;">
@@ -1598,9 +1586,7 @@
               </button>
             </div>
 
-            <button class="btn-copy-cockpit" style="border-color: #f59e0b; color: #fcd34d; margin-top: 4px;" onclick="triggerLiveRaidStress()">
-              <span>🔥 Simular Raid de Live (Disparar 50 Votos no WebSocket)</span>
-            </button>
+
 
             <button class="btn-launch-configured" onclick="launchFromCockpitToSimulator()">
               <span>📱 Testar no Simulador Agora</span>
@@ -1776,10 +1762,10 @@
       <div class="store-container">
         
         <div class="store-header">
-          <div class="hero-tag">💎 MONETIZAÇÃO & LICENCIAMENTO</div>
-          <h2 style="font-size: 32px; font-weight: 900; color: #ffffff;">Alugue ou Adquira Cartuchos para sua Live</h2>
-          <p style="font-size: 15px; color: var(--text-muted); margin-top: 6px;">
-            Trilhos de pagamento soberanos da Holding V5 Apollo: PIX Instantâneo e USDT (Polygon PoS D+0).
+          <div class="hero-tag" style="border-color: #94a3b8; color: #94a3b8;">💎 PROPOSTA COMERCIAL (PENDENTE DE GATEWAY REAL)</div>
+          <h2 style="font-size: 30px; font-weight: 900; color: #ffffff;">Tabela de Precificação de Referência</h2>
+          <p style="font-size: 14px; color: #94a3b8; margin-top: 6px; line-height: 1.5;">
+            <strong>Nota de Transparência Técnica:</strong> Nenhum gateway de pagamento (PIX, Stripe ou Web3) está integrado localmente neste repositório. As tabelas abaixo representam apenas a proposta de precificação do modelo de negócios para quando um gateway real for plugado.
           </p>
         </div>
 
@@ -1800,7 +1786,7 @@
               <li>✅ Suporte a presentes e votos do chat</li>
               <li>✅ Áudio procedural sintetizado</li>
             </ul>
-            <button class="btn-plan" onclick="simulateCheckout('Passe 24h Live', '19.90', '4 USDT')">Alugar por 24h</button>
+            <button class="btn-plan" disabled style="opacity: 0.55; cursor: not-allowed; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: #94a3b8;">Alugar por 24h (Pendente de Gateway Real)</button>
           </div>
 
           <!-- Plano 2: Streamer Pro (Destaque) -->
@@ -1821,7 +1807,7 @@
               <li>✅ Atualizações de novos cartuchos inclusas</li>
               <li>✅ Suporte nativo ao V5 Broadcaster & OBS</li>
             </ul>
-            <button class="btn-plan featured" onclick="simulateCheckout('Streamer Pro Mensal', '79.90', '15 USDT')">Assinar Mensalidade</button>
+            <button class="btn-plan" disabled style="opacity: 0.55; cursor: not-allowed; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: #94a3b8;">Assinar Mensalidade (Pendente de Gateway Real)</button>
           </div>
 
           <!-- Plano 3: Agência / Whitelabel -->
@@ -1840,7 +1826,7 @@
               <li>✅ Customização completa de marcas e logotipos</li>
               <li>✅ Conector API direto para Broadcaster e OBS</li>
             </ul>
-            <button class="btn-plan" onclick="simulateCheckout('Licença Whitelabel', '299.00', '60 USDT')">Adquirir Licença</button>
+            <button class="btn-plan" disabled style="opacity: 0.55; cursor: not-allowed; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: #94a3b8;">Adquirir Licença (Pendente de Gateway Real)</button>
           </div>
         </div>
 
@@ -2099,64 +2085,6 @@
       }
     }
 
-    function verifyCockpitLicense() {
-      const token = (document.getElementById('cockpit-license-token').value || '').trim();
-      const badge = document.getElementById('cockpit-license-badge');
-      const info = document.getElementById('cockpit-license-info');
-      
-      showToast('🔍 Verificando licença no Bridge (:3014)...');
-      fetch(`http://localhost:3014/api/v1/license/verify?token=${encodeURIComponent(token)}`)
-        .then(r => r.json())
-        .then(data => {
-          if (data.valid) {
-            badge.style.background = 'rgba(34,197,94,0.15)';
-            badge.style.borderColor = '#22c55e';
-            badge.style.color = '#4ade80';
-            badge.innerText = '✅ LICENÇA ATIVA';
-            info.innerHTML = `Plano: <strong>${data.plan}</strong> • Titular: <strong>${data.holder}</strong> • Válido até: ${data.expires_at ? data.expires_at.split('T')[0] : 'Vitalício'}`;
-            showToast('✅ Licença homologada e ativa no ecossistema!');
-          } else {
-            badge.style.background = 'rgba(239,68,68,0.15)';
-            badge.style.borderColor = '#ef4444';
-            badge.style.color = '#f87171';
-            badge.innerText = '❌ NÃO AUTORIZADA';
-            info.innerHTML = `<span style="color:#f87171;">Motivo: ${data.reason || 'Token inválido'}</span>`;
-            showToast('⚠️ Licença não encontrada ou expirada.');
-          }
-        })
-        .catch(err => {
-          badge.style.background = 'rgba(245,158,11,0.15)';
-          badge.style.borderColor = '#f59e0b';
-          badge.style.color = '#fbbf24';
-          badge.innerText = '⚠️ MODO OFFLINE';
-          info.innerHTML = 'Servidor :3014 não respondeu. Operando em modo offline.';
-        });
-    }
-
-    function generateInstantLicense(planType) {
-      showToast('💎 Gerando licença no servidor soberano...');
-      fetch('http://localhost:3014/api/v1/license/generate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          plan: planType,
-          holder: 'Streamer V5 ' + Math.floor(Math.random() * 1000),
-          duration_hours: planType === 'PASS_24H' ? 24 : (planType === 'PRO_MONTHLY' ? 720 : 876000)
-        })
-      })
-      .then(r => r.json())
-      .then(data => {
-        document.getElementById('cockpit-license-token').value = data.token;
-        verifyCockpitLicense();
-        updateCockpit();
-        switchView('cockpit');
-        showToast('🎉 Licença gerada com sucesso e aplicada no Cockpit!');
-      })
-      .catch(err => {
-        showToast('⚠️ Erro ao gerar token. Servidor :3014 indisponível.');
-      });
-    }
-
     function updateCockpit() {
       const select = document.getElementById('cockpit-game-select');
       const slug = select ? select.value : '01_cabo_de_guerra_neon';
@@ -2213,26 +2141,6 @@
       const text = document.getElementById('cockpit-out-chat').innerText;
       navigator.clipboard.writeText(text).then(() => {
         showToast('💬 Legenda copiada para colocar no chat ou tela!');
-      });
-    }
-
-    function triggerLiveRaidStress() {
-      const streamer = document.getElementById('cockpit-streamer').value || 'streamer_v5';
-      showToast('🔥 Disparando Raid de 50 votos via WebSocket Bridge (:3014)...');
-      fetch('http://localhost:3014/api/v1/stress', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          streamer: streamer,
-          count: 50,
-          delay_ms: 20,
-          teamA_ratio: 0.55,
-          include_gifts: true
-        })
-      }).then(r => r.json()).then(data => {
-        showToast('✅ Raid em andamento! 50 eventos despachados para a sala.');
-      }).catch(err => {
-        showToast('⚠️ Erro ao acionar bridge. Verifique se o servidor :3014 está ativo.');
       });
     }
 
@@ -2352,17 +2260,6 @@
     // =========================================================================
     // STOREFRONT & CHECKOUT SIMULADO
     // =========================================================================
-    function simulateCheckout(planName, priceBrl, priceCrypto) {
-      showToast(`🛒 Pedido de "${planName}" criado! Redirecionando para o Gateway Soberano...`);
-      setTimeout(() => {
-        alert(`🏛️ CHECKOUT SOBERANO HOLDING V5 APOLLO\n\nPlano Selecionado: ${planName}\nValor em Real: R$ ${priceBrl} (PIX Imediato)\nValor em Cripto: ${priceCrypto} (Polygon PoS D+0)\n\nTrilho de pagamento 100% autônomo sem intermediários bancários!`);
-      }, 500);
-    }
-
-    // =========================================================================
-    // TOAST NOTIFICATION
-    // =========================================================================
-    let toastTimer = null;
     function showToast(message) {
       const toast = document.getElementById('toast-notification');
       const text = document.getElementById('toast-text');
